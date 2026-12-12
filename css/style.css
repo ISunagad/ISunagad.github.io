@@ -147,7 +147,7 @@ img {
    background: var(--vermilion);
 }
 
-.hero h1 {
+.hero-scene h1 {
    font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
    font-size: clamp(54px, 7vw, 88px);
    font-weight: 500;
