@@ -117,7 +117,7 @@ img {
 .hero-copy {
    position: relative;
    z-index: 3;
-   width: min(40%, 490px);
+   width: min(39%, 480px);
    padding: 28px 34px 30px 26px;
    border-left: 3px solid var(--vermilion);
    background: var(--paper-light);
@@ -236,8 +236,8 @@ img {
    position: absolute;
    z-index: 1;
    top: 54%;
-   left: 64%;
-   width: min(62%, 710px);
+   left: 55%;
+   width: min(50%, 580px);
    height: auto;
    overflow: visible;
    transform: translate(-50%, -50%);
