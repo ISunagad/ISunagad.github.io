@@ -1,85 +1,86 @@
 <!doctype html>
 <html lang="ru">
-
 <head>
-   <!-- Название страницы, которое отображается в верху вкладки браузера -->
-   <title>Super Mario</title>
-   <meta http-equiv="Content-type" content="text/html;charset=UTF-8" />
-   <meta name="viewport" content="width=device-width" initial-scale=1.0>
-   <!-- изображение Марио, отображается перед названием страницы вверху вкладки браузера -->
-   <link rel="icon" href="./image/favicon__mario.png" type="image/png">
-   <!-- подключение файла стилей, который убирает настройки браузера для одинакового отображения страницы во всех браузерах -->
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1">
+   <meta name="description" content="Ilgiz Sunagatov — QA-инженер. Профиль и контакты.">
+   <meta name="theme-color" content="#101714">
+   <meta property="og:title" content="Ilgiz Sunagatov — QA-инженер">
+   <meta property="og:description" content="Профиль и контакты QA-инженера Ilgiz Sunagatov.">
+   <meta property="og:type" content="website">
+   <title>Ilgiz Sunagatov — QA-инженер</title>
    <link rel="stylesheet" href="css/resetStyle.css">
-   <!-- подключение файла стилей -->
-   <link rel="stylesheet" href="css/style.css?_v=1">
+   <link rel="stylesheet" href="css/style.css?v=2">
 </head>
-
 <body>
-   <div class="wrapper">
-      <main class="main">
-         <!-- Облако -->
-         <img class="cloud_1" src="./image/cloud.png" alt="Облако">
-         <!-- Облако -->
-         <img class="cloud_2" src="./image/cloud.png" alt="Облако">
-         <!-- Облако -->
-         <img class="cloud_3" src="./image/cloud.png" alt="Облако">
-         <!-- Облако -->
-         <img class="cloud_4" src="./image/cloud.png" alt="Облако">
-         <!-- Полка на которой стоит Марио -->
-         <img class="shelf" src="./image/shelf.png" alt="Полка на которой стоит Mario">
-         <!-- Изображение Марио -->
-         <div class="mario duble_jump">
-            <img class="mario-img" src="./image/mario.png" alt="Марио">
-         </div>
-         <!-- Зелёная труба -->
-         <img class="green__pipe" src="./image/green__pipe.png" alt="Зеленая труба">
-         <!-- Пол -->
-         <div class="floor">
-            <img class="floor-img" src="./image/floor.jpg" alt="Пол из камней">
-         </div>
+   <a class="skip-link" href="#main">Перейти к содержимому</a>
+   <div class="page-shell">
+      <header class="site-header">
+         <a class="brand" href="#top" aria-label="Ilgiz Sunagatov — в начало">IS<span>.</span></a>
+         <nav class="site-nav" aria-label="Основная навигация">
+            <a href="#about">Обо мне</a>
+            <a href="#contacts">Контакты</a>
+         </nav>
+      </header>
 
-         <!-- аудио файл, воспроизводится при прыжке Марио -->
-         <audio src="./audio/super-mario.mp3" preload></audio>
-         <div class="container">
-            <section class="data">
-               <div class="foto">
-                  <div class="foto__frame">
-                     <!-- Рамка для фото -->
-                     <img src="./image/foto__frame.jpg" alt="Рамка для фотографии из камней">
-                  </div>
-                  <div class="foto__foto">
-                     <!-- Фото -->
-                     <img src="./image/foto.jpg" alt="Фотография">
-                  </div>
+      <main id="main">
+         <section class="hero" id="top" aria-labelledby="hero-title">
+            <div class="hero-copy">
+               <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> QA ENGINEER</p>
+               <h1 id="hero-title">Ilgiz<br>Sunagatov</h1>
+               <p class="role">QA-инженер</p>
+               <p class="lead">Помогаю замечать проблемы в продукте до того, как с ними столкнутся пользователи. Внимательно проверяю детали и понятно описываю результаты команде.</p>
+               <div class="hero-actions">
+                  <a class="button button-primary" href="mailto:wolsjunge21@yandex.ru">Связаться со мной</a>
+                  <a class="button button-secondary" href="https://github.com/ISunagad" target="_blank" rel="noopener noreferrer">Профиль GitHub <span aria-hidden="true">↗</span></a>
                </div>
-               <div class="text">
-                  <!-- Имя -->
-                  <div class="name">
-                     <div>Ilgiz</div>
-                     <div>Sunagatov</div>
-                  </div>
-                  <div>
-                     <div class="list"><span>age</span><span>:</span><span>25</span></div>
-                     <div class="list"><span>work</span><span>:</span><span>qa-engineer</span></div>
-                     <div class="list"><span>Power</span><span>:</span><span>Echpochmak</span></div>
-                     <div class="list"><span>location</span><span>:</span><span>Three Screws</span></div>
+               <p class="availability"><span aria-hidden="true">↳</span> Открыт к предложениям в QA</p>
+            </div>
 
-                  </div>
+            <figure class="portrait">
+               <img src="./image/foto.jpg" alt="Портрет Ilgiz Sunagatov">
+               <figcaption>ILGIZ SUNAGATOV <span>·</span> QA</figcaption>
+            </figure>
+         </section>
+
+         <section class="about section" id="about" aria-labelledby="about-title">
+            <div class="section-label"><span>01</span> ПРОФИЛЬ</div>
+            <div class="about-copy">
+               <h2 id="about-title">Обо мне</h2>
+               <p>Я QA-инженер. Мне важно, чтобы продукт был понятным и надёжным для пользователя, а команде было легко разобраться в найденной проблеме.</p>
+            </div>
+         </section>
+
+         <section class="contacts section" id="contacts" aria-labelledby="contacts-title">
+            <div class="section-label"><span>02</span> СВЯЗЬ</div>
+            <div class="contacts-content">
+               <h2 id="contacts-title">Давайте обсудим сотрудничество</h2>
+               <div class="contact-grid">
+                  <a class="contact-card" href="mailto:wolsjunge21@yandex.ru">
+                     <span class="contact-type">EMAIL</span>
+                     <span class="contact-value">Написать письмо <span aria-hidden="true">↗</span></span>
+                  </a>
+                  <a class="contact-card" href="https://t.me/Ilgizon" target="_blank" rel="noopener noreferrer">
+                     <span class="contact-type">TELEGRAM</span>
+                     <span class="contact-value">Связаться в Telegram <span aria-hidden="true">↗</span></span>
+                  </a>
+                  <a class="contact-card" href="https://github.com/ISunagad" target="_blank" rel="noopener noreferrer">
+                     <span class="contact-type">GITHUB</span>
+                     <span class="contact-value">Посмотреть профиль <span aria-hidden="true">↗</span></span>
+                  </a>
+                  <a class="contact-card" href="https://vk.com/ilgiz_sunagatov" target="_blank" rel="noopener noreferrer">
+                     <span class="contact-type">VK</span>
+                     <span class="contact-value">Профиль ВКонтакте <span aria-hidden="true">↗</span></span>
+                  </a>
                </div>
-            </section>
-            <!-- Ссылки -->
-            <section class="links">
-               <div class="link"><a href="https://t.me/Ilgizon">Telegram</a></div>
-               <div class="link"><a href="https://vk.com/ilgiz_sunagatov">Vkontakte</a></div>
-               <div class="link"><a href="mailto:wolsjunge21@yandex.ru">Email</a></div>
-               <div class="link"><a href="https://www.linkedin.com/in/germandolnikov/">Linkedin</a></div>
-
-            </section>
-         </div>
+            </div>
+         </section>
       </main>
-   </div>
-   <!-- подключение файла javascript -->
-   <script src="js/script.js"></script>
-</body>
 
+      <footer class="site-footer">
+         <span>Ilgiz Sunagatov</span>
+         <span>QA-инженер</span>
+      </footer>
+   </div>
+</body>
 </html>
