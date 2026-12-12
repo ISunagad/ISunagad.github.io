@@ -20,7 +20,7 @@ body {
    color: var(--ink);
    background:
       linear-gradient(180deg, rgba(247, 241, 238, .28), rgba(235, 227, 231, .44)),
-      url("../image/sakura-mist.jpg") center 28% / cover fixed no-repeat;
+      url("../image/sakura-mist.jpg") center 75% / cover fixed no-repeat;
    font-family: "Segoe UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
    font-size: 16px;
    line-height: 1.65;
