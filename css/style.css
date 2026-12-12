@@ -419,3 +419,24 @@ img { display: block; max-width: 100%; }
  .education-content { margin-right:0;padding:16px;background:rgba(255,250,242,.85) }
 }
 @media (prefers-reduced-motion:reduce) { .tree-petals i { animation:none;display:none } }
+
+/* Final spacing and layering refinements */
+.site-header { background-color:#f8eee6; }
+.site-header::before {
+   z-index:0;height:145px;background-image:url("../image/sakura-canopy-wide.png");
+   background-size:100% 145px;background-position:center top;
+}
+.site-header > * { position:relative;z-index:1; }
+.edge-sakura { z-index:0;width:clamp(150px,18vw,235px);height:min(380px,46vh);opacity:.84; }
+.edge-sakura-left { left:-112px; }
+.edge-sakura-right { right:-112px; }
+@media (max-width:760px) {
+ .site-header::before { height:130px;background-size:100% 130px; }
+ .edge-sakura { width:160px;height:280px;opacity:.72; }
+ .edge-sakura-left { left:-98px }.edge-sakura-right { right:-98px }
+}
+@media (max-width:480px) {
+ .site-header::before { height:124px;background-size:100% 124px; }
+ .edge-sakura { width:128px;height:220px;opacity:.58; }
+ .edge-sakura-left { left:-82px }.edge-sakura-right { right:-82px }
+}
