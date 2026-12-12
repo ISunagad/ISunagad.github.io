@@ -440,3 +440,16 @@ img { display: block; max-width: 100%; }
  .edge-sakura { width:128px;height:220px;opacity:.58; }
  .edge-sakura-left { left:-82px }.edge-sakura-right { right:-82px }
 }
+
+/* Keep the sakura canopy visible and edge branches clear of text */
+.site-header::before { z-index:1; }
+.site-header > * { z-index:2; }
+.edge-sakura { z-index:4; }
+.edge-sakura-left { left:-170px; }
+.edge-sakura-right { right:-170px; }
+@media (max-width:760px) {
+ .edge-sakura-left { left:-125px }.edge-sakura-right { right:-125px }
+}
+@media (max-width:480px) {
+ .edge-sakura-left { left:-95px }.edge-sakura-right { right:-95px }
+}
