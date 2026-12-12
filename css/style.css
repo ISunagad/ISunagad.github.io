@@ -117,10 +117,10 @@ img {
 .hero-copy {
    position: relative;
    z-index: 3;
-   width: min(54%, 610px);
+   width: min(43%, 520px);
    padding: 28px 34px 30px 26px;
    border-left: 3px solid var(--vermilion);
-   background: linear-gradient(90deg, rgba(251, 248, 241, 0.96), rgba(251, 248, 241, 0.90) 78%, rgba(251, 248, 241, 0.10));
+   background: rgba(251, 248, 241, 0.97);
 }
 
 .eyebrow,
@@ -236,7 +236,7 @@ img {
    position: absolute;
    z-index: 1;
    top: 54%;
-   left: 58%;
+   left: 62%;
    width: min(62%, 710px);
    height: auto;
    overflow: visible;
