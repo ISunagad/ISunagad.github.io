@@ -255,7 +255,7 @@ img { display: block; max-width: 100%; }
 /* Japanese motifs across the full portfolio */
 .hero-scene {
    background-size: auto, auto, 130% auto;
-   background-position: 0 0, 0 0, center 52%;
+   background-position: 0 0, 0 0, center 44%;
 }
 .page-petals {
    position: fixed; z-index: 5; inset: 0; overflow: hidden; pointer-events: none;
@@ -278,8 +278,8 @@ img { display: block; max-width: 100%; }
    height: 290px; opacity: .82; pointer-events: none;
    filter: drop-shadow(0 5px 8px rgba(49,31,34,.10));
 }
-.edge-sakura-left { left: -76px; }
-.edge-sakura-right { right: -76px; transform: scaleX(-1); transform-origin: center top; }
+.edge-sakura-left { left: -112px; }
+.edge-sakura-right { right: -112px; transform: scaleX(-1); transform-origin: center top; }
 .edge-sakura svg { width: 100%; height: 100%; overflow: visible; }
 .branch-line { fill: none; stroke: #65463b; stroke-width: 9px; stroke-linecap: round; }
 .blossom { fill: #edb4bc; stroke: #d98e96; stroke-width: 1.2px; }
@@ -321,15 +321,15 @@ img { display: block; max-width: 100%; }
 @media (max-width: 760px) {
    .hero-scene { background-size: auto, auto, 190% auto; background-position: 0 0, 0 0, 54% 50%; }
    .edge-sakura { width: 150px; height: 230px; opacity: .62; }
-   .edge-sakura-left { left: -88px; }
-   .edge-sakura-right { right: -88px; }
+   .edge-sakura-left { left: -94px; }
+   .edge-sakura-right { right: -94px; }
    .section::after { width: 42%; opacity: .2; }
 }
 @media (max-width: 480px) {
    .hero-scene { background-size: auto, auto, 225% auto; background-position: 0 0, 0 0, 54% 50%; }
    .edge-sakura { width: 130px; height: 190px; }
-   .edge-sakura-left { left: -89px; }
-   .edge-sakura-right { right: -89px; }
+   .edge-sakura-left { left: -96px; }
+   .edge-sakura-right { right: -96px; }
    .page-petals .falling-petal:nth-child(4n) { display: none; }
    .section::after { width: 38%; opacity: .16; }
 }
