@@ -336,3 +336,86 @@ img { display: block; max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
    .page-petals .falling-petal { display: none; }
 }
+
+
+/* Unified sakura landscape redesign */
+.site-header { min-height: 132px; border-bottom-color: rgba(91,53,48,.22); }
+.site-header::before {
+   position: absolute; z-index: -1; top: -10px; left: 50%; width: 100vw; height: 190px;
+   transform: translateX(-50%); content: ""; pointer-events: none;
+   background: url("../image/sakura-header.png") center top / 100% 190px no-repeat;
+   opacity: .98;
+}
+.hero-scene {
+   min-height: min(820px,calc(100svh - 132px)); justify-content: center;
+   background:
+      linear-gradient(180deg,rgba(49,39,42,.06),rgba(22,39,48,.10)),
+      url("../image/torii-painting.jpg") center 48% / cover no-repeat;
+}
+.hero-scene::before { background: linear-gradient(180deg,transparent 58%,rgba(12,35,47,.34)); }
+.hero-copy {
+   width: min(690px,calc(100% - 48px)); margin: 20px auto 110px; padding: 34px clamp(22px,5vw,58px);
+   border: 1px solid rgba(151,53,45,.55); border-left: 1px solid rgba(151,53,45,.55);
+   background: rgba(255,249,237,.84); box-shadow: 0 18px 70px rgba(34,40,44,.16);
+   color: #242d32; text-align: center; text-shadow: none; backdrop-filter: blur(7px);
+}
+.hero-copy .eyebrow,.hero-copy .availability { justify-content: center; color:#5f6261; }
+.hero-copy .role { color:#9e332b; }
+.hero-copy .lead { max-width: 55ch; margin-inline:auto; color:#3e484a; }
+.hero-copy .hero-actions { justify-content:center; }
+.hero-copy .button-secondary { border-color:rgba(38,51,54,.36);background:rgba(255,255,255,.48);color:#293438; }
+.hero-scene h1 { color:#24343b; }
+.hero-reflection { top:auto; bottom:7%; left:50%; width:max-content; transform:translateX(-50%) scaleY(-1) perspective(220px) rotateX(8deg); color:rgba(255,246,233,.73); text-align:center; }
+.section { background-color:#f5eee7; background-image:url("../image/sakura-mist.jpg"); background-size:cover; background-position:center; }
+.about.section {
+   background-image:linear-gradient(90deg,rgba(250,245,237,.86),rgba(250,245,237,.58)),url("../image/sakura-village.png");
+   background-position:center,center 62%; background-size:cover,cover;
+}
+.experience.section {
+   background-color:#152a35;
+   background-image:linear-gradient(90deg,rgba(15,35,47,.88),rgba(15,35,47,.68)),url("../image/sakura-mountains.png");
+   background-position:center,center 64%; background-size:cover,cover;
+}
+.education.section,.courses.section,.contacts.section {
+   background-image:linear-gradient(115deg,rgba(249,244,238,.92),rgba(243,231,225,.80)),url("../image/sakura-mist.jpg");
+   background-position:center,center 58%; background-size:cover,cover;
+}
+.edge-sakura { z-index:7; top:0; width:clamp(155px,21vw,290px); height: min(430px,54vh); opacity:.92; }
+.edge-sakura img { width:100%;height:100%;object-fit:contain; }
+.edge-sakura-left { left:-54px; }
+.edge-sakura-right { right:-48px; }
+.edge-sakura-right img { object-position:right top; }
+.education-tree { position:absolute !important;z-index:0 !important;right:max(0px,calc((100vw - var(--content-width))/2 - 46px));bottom:0;width:clamp(190px,29vw,350px);opacity:.86;pointer-events:none; }
+.education-tree img { display:block;width:100%;height:auto; }
+.tree-petals { position:absolute;inset:0;overflow:hidden; }
+.tree-petals i { position:absolute;left:var(--px);top:45%;width:10px;height:7px;border-radius:80% 10% 70% 20%;background:#df8293;opacity:0;animation:tree-petal 13s linear var(--delay) infinite; }
+.tree-petals i:nth-child(1){--px:47%;--delay:-1s}.tree-petals i:nth-child(2){--px:60%;--delay:-7s}.tree-petals i:nth-child(3){--px:72%;--delay:-4s}.tree-petals i:nth-child(4){--px:82%;--delay:-10s}.tree-petals i:nth-child(5){--px:54%;--delay:-11s}.tree-petals i:nth-child(6){--px:90%;--delay:-2s}
+@keyframes tree-petal { 0%{opacity:0;transform:translate(0,-8px) rotate(0)}12%{opacity:.9}100%{opacity:0;transform:translate(54px,300px) rotate(440deg)} }
+.education-content { position:relative;z-index:2;max-width:760px;padding:24px;background:rgba(255,250,242,.76);backdrop-filter:blur(5px); }
+.section-label { position:relative;z-index:2; }
+.site-footer { background:rgba(246,239,231,.92); }
+@media (max-width:760px) {
+ .site-header { min-height:118px; }
+ .site-header::before { height:150px;background-size:auto 150px; }
+ .hero-scene { min-height:760px;padding:42px 0 0;background-position:center,center; }
+ .hero-copy { margin:28px auto 130px;padding:26px 20px; }
+ .hero-reflection { bottom:7%;left:50%; }
+ .edge-sakura { width:clamp(120px,24vw,180px);height:300px;opacity:.76; }
+ .edge-sakura-left { left:-48px }.edge-sakura-right { right:-42px }
+ .education-tree { right:-34px;width:220px;opacity:.52 }
+ .education-content { margin-right:40px;padding:20px }
+}
+@media (max-width:480px) {
+ .site-header { min-height:115px;align-items:flex-end;padding-bottom:14px; }
+ .site-header::before { height:130px;background-size:auto 130px; }
+ .site-nav { gap:12px }.site-nav a { font-size:11px }
+ .hero-scene { min-height:790px; }
+ .hero-copy { width:calc(100% - 32px);margin:28px auto 130px;padding:25px 16px }
+ .hero-scene h1 { font-size:clamp(54px,15vw,72px) }
+ .edge-sakura { width:120px;height:230px;opacity:.58 }
+ .edge-sakura-left { left:-54px }.edge-sakura-right { right:-52px }
+ .section { padding-inline:22px; }
+ .education-tree { right:-54px;width:180px;opacity:.38 }
+ .education-content { margin-right:0;padding:16px;background:rgba(255,250,242,.85) }
+}
+@media (prefers-reduced-motion:reduce) { .tree-petals i { animation:none;display:none } }
