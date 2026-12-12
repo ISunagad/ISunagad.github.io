@@ -1,588 +1,829 @@
-/* подключение файлов шрифта с разными вариантами форматов для отображения в разных браузерах */
-@font-face {
-   font-family: "Nineteen Ninety Seven";
-   font-style: normal;
-   font-weight: 400;
-   src: local("Nineteen Ninety Seven"),
-      /* Пути к файлам шрифта */
-      url("../fonts/NineteenNinetySeven.otf") format("otf"),
-      url("../fonts/NineteenNinetySeven.ttf") format("ttf"),
-      url("../fonts/NineteenNinetySeven.woff") format("woff"),
-      url("../fonts/NineteenNinetySeven.woff2") format("woff2");
+:root {
+   color-scheme: light;
+   --paper: #f5efe5;
+   --paper-light: #fbf8f1;
+   --ink: #292b28;
+   --muted: #716e67;
+   --line: rgba(57, 48, 39, 0.16);
+   --vermilion: #b83227;
+   --vermilion-dark: #842b24;
+   --sakura: #e7a5aa;
+   --content-width: 1180px;
 }
 
-/* замена изображения курсора */
 html {
-   cursor: url("../image/default__cursor.png"), auto;
+   min-width: 320px;
+   scroll-behavior: smooth;
+   scroll-padding-top: 24px;
 }
 
-/* замена изображения курсора при наведения на ссылки*/
-.mario-img,
-a {
-   cursor: url("../image/cuesor_on_link.png") 18 0, auto;
-}
-
-/* установка шрифта для всего документа */
 body {
-   font-family: "Nineteen Ninety Seven";
-   overflow-x: hidden;
-}
-
-.main {
-   position: relative;
-   /* размеры блока, который формирует размер страницы отображения на экране */
-   /* ширина блока равна ширине экрана */
-   width: 100vw;
-   /* высота блока равна минимум высоте экрана */
    min-height: 100vh;
-   /* а также высота может быть больше высоты экрана если требуется вместить содержимое страницы */
-   height: 100%;
-   /* картинка фона */
-   background-image: url(../image/fon_1440.jpg);
-   /* настройки отображения картинки */
-   background-repeat: no-repeat;
-   background-size: cover;
-   overflow: hidden;
+   overflow-x: hidden;
+   background:
+      radial-gradient(ellipse at 86% 12%, rgba(231, 165, 170, 0.20), transparent 30rem),
+      var(--paper);
+   color: var(--ink);
+   font-family: "Segoe UI", "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+   font-size: 16px;
+   line-height: 1.65;
 }
 
-/* Медиа запрос. Применяются стили указанные в медиазапросе при ширине экрана меньше указанного (1440px) */
-@media (max-width: 1439.98px) {
-   .main {
-      /* картинка фона */
-      background-image: url(../image/fon_1024.jpg);
-      padding-bottom: 40vw;
-   }
+a {
+   color: inherit;
+   text-decoration: none;
 }
 
-/* при еще более меньшем экране снова стили поменяются, но только те, которые записаны в медиазапросе */
-@media (max-width:1023.98px) {
-   .main {
-      padding-bottom: 50vw;
-   }
+a:focus-visible {
+   outline: 2px solid var(--vermilion);
+   outline-offset: 5px;
 }
 
-.floor {
-   position: absolute;
-   /* позиционирование каменного пола от низа экрана (в процентах относительно высоты экрана) */
-   bottom: 0vw;
-   /* высота пола*/
-   height: 4.93vw;
-   /* ширина пола */
-   width: 100%;
-   z-index: 3;
+img {
+   display: block;
+   max-width: 100%;
 }
 
-@media (max-width:1439.98px) {
-   .floor {
-      height: 6.93vw;
-   }
+.page-shell {
+   width: min(var(--content-width), calc(100% - 64px));
+   margin-inline: auto;
 }
 
-@media (max-width:1023.98px) {
-   .floor {
-      height: 11.11vw;
-   }
+.skip-link {
+   position: fixed;
+   z-index: 20;
+   top: 12px;
+   left: 12px;
+   padding: 10px 14px;
+   transform: translateY(-160%);
+   border-radius: 4px;
+   background: var(--vermilion);
+   color: white;
+   font-size: 14px;
+   font-weight: 700;
 }
 
-.floor-img {
-   /* позиционирование картинки пола, такой набор стилей применяется
-   для адаптивного отображения картинки внутри блока floor */
-   position: absolute;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
+.skip-link:focus {
+   transform: translateY(0);
 }
 
-/* Облака */
-
-[class^="cloud"] {
-   position: absolute;
-}
-
-/* позиционирование облаков и их размеры */
-.cloud_1 {
-   /* координаты позиционирования */
-   top: 7.08vw;
-   left: 16.04vw;
-   /* размер */
-   width: 19.03vw;
-   height: 9.58vw;
-}
-
-@media (max-width:1439.98px) {
-   .cloud_1 {
-      top: 9.96vw;
-      left: 22.56vw;
-      width: 26.76vw;
-      height: 13.48vw;
-   }
-}
-
-.cloud_2 {
-   top: 3.4vw;
-   left: 53.96vw;
-   width: 12.71vw;
-   height: 6.39vw;
-}
-
-@media (max-width:1439.98px) {
-   .cloud_2 {
-      top: 22.8vw;
-      left: 68.07vw;
-      width: 17.87vw;
-      height: 8.98vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .cloud_2 {
-      top: 4.72vw;
-      left: 58.06vw;
-      width: 30vw;
-      height: 15vw;
-   }
-}
-
-.cloud_3 {
-   top: 17.01vw;
-   left: 48.4vw;
-   width: 12.71vw;
-   height: 6.39vw;
-}
-
-@media (max-width:1439.98px) {
-   .cloud_3 {
-      top: 4.79vw;
-      left: 75.88vw;
-      width: 17.87vw;
-      height: 8.98vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .cloud_3 {
-      top: 44.17vw;
-      left: 43vw;
-      width: 30vw;
-      height: 15vw;
-   }
-}
-
-.cloud_4 {
-   top: 9.17vw;
-   right: 6.87vw;
-   width: 19.03vw;
-   height: 9.58vw;
-}
-
-@media (max-width:1439.98px) {
-   .cloud_4 {
-      top: 33.2vw;
-      right: -14vw;
-      width: 26.76vw;
-      height: 13.48vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .cloud_4 {
-      top: 30vw;
-      right: -5.5vw;
-      width: 23.89vw;
-      height: 11.94vw;
-   }
-}
-
-/* блок, который задаёт размеры области для содержания страницы. В нем находятся фото, текст и ссылки */
-.container {
-   width: 100%;
-   padding: 5.56vw;
-}
-
-@media (max-width:1439.98px) {
-   .container {
-      display: green;
-      padding: 7.81vw;
-   }
-}
-
-/* Зелёная труба */
-.green__pipe {
-   /* позиционирование картинки  */
-   position: absolute;
-   bottom: 0vw;
-   right: 5.56vw;
-   z-index: 2;
-   /* размер картинки */
-   width: 15.03vw;
-   height: 30.06vw;
-}
-
-@media (max-width:1439.98px) {
-   .green__pipe {
-      right: 29.59vw;
-      width: 12.7vw;
-      height: 25.39vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .green__pipe {
-      bottom: 0vw;
-      right: 16.67vw;
-      width: 19.44vw;
-      height: 38.89vw;
-   }
-}
-
-/* полка, на которой стоит Марио */
-.shelf {
-   position: absolute;
-   bottom: 21.81vw;
-   right: 10.67vw;
-   width: 34.79vw;
-   height: 14.93vw;
-}
-
-@media (max-width:1439.98px) {
-   .shelf {
-      bottom: 19vw;
-      right: 49.51vw;
-      width: 20.8vw;
-      height: 6.93vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .shelf {
-      bottom: 20.78vw;
-      right: 42.72vw;
-      width: 43.33vw;
-      height: 21.11vw;
-   }
-}
-
-/* Блок с картинкой Марио, этот блок применяется для анимации движения Марио.
-Этот блок будет поворачиватся и перемещать Марио */
-.mario {
-   /* позиционирование */
-   position: absolute;
-   bottom: 20.5vw;
-   right: 9.3vw;
-   z-index: 1;
-   /* размеры */
-   width: 14vw;
-   height: 14vw;
-}
-
-/* картинка Марио */
-.mario-img {
-   /* размеры */
-   width: 9vw;
-   height: 9vw;
-}
-
-@media (max-width:1439.98px) {
-   .mario {
-      bottom: 13vw;
-      right: 34vw;
-      width: 24vw;
-      height: 24vw;
-   }
-
-   .mario-img {
-      width: 5.76vw;
-      height: 11.04vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .mario {
-      bottom: 10vw;
-      right: 25vw;
-      width: 35vw;
-      height: 32vw;
-   }
-
-   .mario-img {
-      width: 8.33vw;
-      height: 15.83vw;
-   }
-}
-
-/* общий блок, внутри которого находится блки с текстом */
-.data {
+.site-header {
    position: relative;
+   z-index: 6;
+   display: flex;
+   min-height: 82px;
+   align-items: center;
+   justify-content: space-between;
+   border-bottom: 1px solid var(--line);
+}
+
+.brand {
+   color: var(--ink);
+   font-size: 23px;
+   font-weight: 750;
+   letter-spacing: -0.08em;
+}
+
+.brand span {
+   color: var(--vermilion);
+}
+
+.site-nav {
    display: flex;
    align-items: center;
-   column-gap: 4.17vw;
+   gap: 30px;
 }
 
-@media (max-width:1439.98px) {
-   .data {
-      column-gap: 5.86vw;
-   }
+.site-nav a {
+   color: var(--muted);
+   font-size: 14px;
+   transition: color 160ms ease;
 }
 
-@media (max-width:1023.98px) {
-   .data {
-      display: green;
-   }
+.site-nav a:hover {
+   color: var(--vermilion);
 }
 
-/* размеры блока с фотографией */
-.foto {
+.hero-scene {
    position: relative;
-   width: 20.28vw;
-   height: 25.35vw;
-}
-
-@media (max-width:1439.98px) {
-   .foto {
-      width: 28.52vw;
-      height: 35.64vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .foto {
-      width: 44.44vw;
-      height: 55.56vw;
-   }
-}
-
-.foto__frame,
-.foto__foto {
-   /*  задаёт размеры рамки и фото, они должны быть по размеру блока foto,
-   т.е. 100% ширины и высоты */
-   position: absolute;
-   width: 100%;
-   height: 100%;
-}
-
-/* Рамка для фотографии */
-.foto__frame img {
-   position: absolute;
-   top: 0;
-   left: 0;
-   width: 100%;
-   height: 100%;
-   object-fit: cover;
-}
-
-/* Адаптивное позиционирование фотографии,
-для того, что бы при загрузке любого размера
-и соотношения сторон фотографии она отображалась правильно*/
-.foto__foto img {
-   position: absolute;
-   /*  засположение фото по центру рамки */
-   top: 50%;
-   left: 50%;
-   transform: translate(-50%, -50%);
-   /* object-fit: cover это свойство поместит фото руководствуясь либо шириной,
-   лобо высотой фотографии так, что бы фото заняло всё пространство */
-   object-fit: cover;
-   /* размер фотографии */
-   width: 83.5%;
-   height: 83.5%;
-}
-
-.name {
-   /* размер шрифта имени */
-   font-size: 3.333vw;
-   font-weight: 500;
-   /*  отступы между строчками с именем */
-   padding-bottom: 0.1em;
-}
-
-@media (max-width:1439.98px) {
-   .name {
-      font-size: 4.79vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .name {
-      font-size: 6.12vw;
-      margin-top: 9.72vw;
-   }
-}
-
-.name div {
-   margin-bottom: 0.3em;
-   /* текст выводится заглавными буквами */
-   text-transform: uppercase;
-}
-
-.list {
-   /* текст выводится заглавными буквами */
-   text-transform: uppercase;
-   /* размер шрифта */
-   font-size: 1.25vw;
-   /* отступы между строчками */
-   margin: 1.39em 0px;
-}
-
-@media (max-width:1439.98px) {
-   .list {
-      font-size: 1.76vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .list {
-      font-size: 3.89vw;
-   }
-}
-
-/* цвет наименований */
-.list span:first-child {
-   color: #0fdf3c;
-}
-
-.list span:nth-child(2) {
-   padding: 0vw 1.11em;
-   color: #0fdf3c;
-}
-
-.list span:nth-child(3) {
-   color: #0fdf3c;
-}
-
-
-.links {
+   min-height: 650px;
    display: flex;
-   column-gap: 2.78vw;
+   align-items: center;
+   overflow: hidden;
+   isolation: isolate;
+   border-bottom: 1px solid var(--line);
 }
 
-/* Ссылки */
-a {
-   display: inline-block;
-   /* текст заглавными буквами */
-   text-transform: uppercase;
-   /* внешние отступы от соседних элементов */
-   margin-top: 6.94vw;
-   /* отступы со всех стором от текста до рамки */
-   padding: 2.08vw;
-   font-size: 1.11vw;
-   /* цвет шрифта */
-   color: #1bfd06;
-   /* рамка ссылки: толщина линии, вид рамки, цвет */
-   border: 0.28vw solid rgb(0, 0, 0);
-   /* цвет фона */
-   background-color: #FFFFFF;
-}
-
-@media (max-width:1439.98px) {
-   .links {
-      width: 100%;
-      display: block;
-      margin-top: 5.37vw;
-   }
-
-   a {
-      font-size: 2.25vw;
-      width: 100%;
-      text-align: center;
-      border-width: 0.39vw;
-      margin-top: 2.44vw;
-   }
-}
-
-@media (max-width:1023.98px) {
-   .links {
-      display: block;
-      margin-top: 5.37vw;
-   }
-
-   a {
-      font-size: 3.89vw;
-      width: 100%;
-      text-align: center;
-      border-width: 1.11vw;
-      margin-top: 4.17vw;
-      padding: 5.56vw;
-   }
-}
-
-/* Изменение цвета при наведении на ссылку */
-a:hover {
-   color: #D02F21;
-}
-
-/* ======= Анимация прыжка Mario ======= */
-/* при изменении скорости анимации, необходимо поменять время в анимациях
-под именами jump и rotate_img для сохранения синхронности */
-.mario.jump {
-   /* animation:
-   jump - имя анимации
-   1.5s - длительнасть в секундах
-   linear - линейность воспроизведения (можно заменить на ease)
-   forwards - после проигрывания остаётся конечное положение Марио
-    */
-   animation: jump 1.5s linear 1 forwards;
-}
-
-.mario.jump .mario-img {
+.hero-copy {
    position: relative;
-   animation: rotate_img 1.5s linear 1 forwards;
+   z-index: 3;
+   width: min(54%, 610px);
+   padding: 28px 34px 30px 26px;
+   border-left: 3px solid var(--vermilion);
+   background: linear-gradient(90deg, rgba(251, 248, 241, 0.96), rgba(251, 248, 241, 0.90) 78%, rgba(251, 248, 241, 0.10));
 }
 
-@keyframes jump {
+.eyebrow,
+.section-label,
+.contact-type {
+   color: var(--vermilion);
+   font-size: 11px;
+   font-weight: 750;
+   letter-spacing: 0.16em;
+   text-transform: uppercase;
+}
+
+.eyebrow {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   margin-bottom: 18px;
+}
+
+.status-dot {
+   width: 7px;
+   height: 7px;
+   border-radius: 50%;
+   background: var(--vermilion);
+}
+
+.hero h1 {
+   font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+   font-size: clamp(54px, 7vw, 88px);
+   font-weight: 500;
+   letter-spacing: -0.065em;
+   line-height: 0.98;
+}
+
+.role {
+   margin-top: 17px;
+   color: var(--vermilion);
+   font-size: clamp(20px, 2.2vw, 27px);
+   font-weight: 600;
+   letter-spacing: -0.035em;
+}
+
+.lead {
+   max-width: 57ch;
+   margin-top: 17px;
+   color: #585750;
+   font-size: clamp(15px, 1.35vw, 17px);
+}
+
+.hero-actions {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 10px;
+   margin-top: 25px;
+}
+
+.button {
+   display: inline-flex;
+   min-height: 47px;
+   align-items: center;
+   justify-content: center;
+   gap: 10px;
+   padding: 0 17px;
+   border: 1px solid var(--line);
+   border-radius: 3px;
+   font-size: 13px;
+   font-weight: 700;
+   transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease,
+      transform 160ms ease;
+}
+
+.button:hover {
+   transform: translateY(-2px);
+}
+
+.button-primary {
+   border-color: var(--vermilion);
+   background: var(--vermilion);
+   color: #fffaf3;
+}
+
+.button-primary:hover {
+   border-color: var(--vermilion-dark);
+   background: var(--vermilion-dark);
+}
+
+.button-secondary {
+   background: rgba(251, 248, 241, 0.75);
+   color: var(--ink);
+}
+
+.button-secondary:hover {
+   border-color: var(--vermilion);
+   background: var(--paper-light);
+}
+
+.availability {
+   margin-top: 16px;
+   color: var(--muted);
+   font-size: 12px;
+}
+
+.availability span {
+   margin-right: 6px;
+   color: var(--vermilion);
+}
+
+.torii-art {
+   position: absolute;
+   z-index: 1;
+   top: 54%;
+   left: 58%;
+   width: min(62%, 710px);
+   height: auto;
+   overflow: visible;
+   transform: translate(-50%, -50%);
+   filter: drop-shadow(0 18px 12px rgba(80, 46, 37, 0.13));
+}
+
+.torii-shadow {
+   fill: #6d2b24;
+   opacity: 0.12;
+}
+
+.torii-red {
+   fill: var(--vermilion);
+   stroke: #8d2b24;
+   stroke-width: 3px;
+   stroke-linejoin: round;
+}
+
+.torii-detail {
+   fill: none;
+   stroke: #e7775e;
+   stroke-width: 4px;
+   stroke-linecap: round;
+   opacity: 0.85;
+}
+
+.sakura-art {
+   position: absolute;
+   z-index: 2;
+   top: -34px;
+   right: -54px;
+   width: clamp(190px, 24vw, 310px);
+   height: auto;
+   overflow: visible;
+   filter: drop-shadow(0 8px 8px rgba(80, 46, 37, 0.08));
+}
+
+.sakura-branches {
+   fill: none;
+   stroke: #65463b;
+   stroke-width: 12px;
+   stroke-linecap: round;
+}
+
+.sakura-blooms {
+   fill: #edb4b6;
+   stroke: #d98e96;
+   stroke-width: 1.5px;
+}
+
+.sakura-centers {
+   fill: #c7883a;
+}
+
+.petal-layer {
+   position: absolute;
+   z-index: 4;
+   inset: 0;
+   overflow: hidden;
+   pointer-events: none;
+}
+
+.falling-petal {
+   position: absolute;
+   top: -22px;
+   left: var(--x);
+   width: 11px;
+   height: 8px;
+   border-radius: 80% 12% 72% 20%;
+   background: #e79ca5;
+   opacity: 0;
+   animation: petal-fall var(--duration) linear var(--delay) infinite;
+}
+
+.falling-petal:nth-child(3n) {
+   width: 8px;
+   height: 6px;
+   background: #d97786;
+}
+
+.falling-petal:nth-child(3n + 1) {
+   width: 13px;
+   height: 9px;
+   background: #f0c0b9;
+}
+
+@keyframes petal-fall {
    0% {
-      transform: rotate(0deg);
+      opacity: 0;
+      transform: translate3d(0, -20px, 0) rotate(0deg);
    }
 
-   40% {
-      transform: rotate(130deg);
+   10% {
+      opacity: 0.9;
+   }
+
+   90% {
+      opacity: 0.75;
    }
 
    100% {
-      transform: rotate(130deg);
+      opacity: 0;
+      transform: translate3d(-95px, 720px, 0) rotate(420deg);
    }
 }
 
-@keyframes rotate_img {
-   0% {
-      transform: rotate(0deg);
+.section {
+   display: grid;
+   grid-template-columns: minmax(150px, 0.34fr) minmax(0, 1fr);
+   gap: clamp(28px, 7vw, 100px);
+   padding-block: 70px;
+   border-bottom: 1px solid var(--line);
+}
+
+.section-label {
+   display: flex;
+   align-items: flex-start;
+   gap: 13px;
+   padding-top: 10px;
+   color: var(--muted);
+}
+
+.section-label span {
+   color: var(--vermilion);
+}
+
+.profile-intro {
+   display: grid;
+   grid-template-columns: 150px minmax(0, 1fr);
+   align-items: start;
+   gap: 28px;
+}
+
+.profile-photo {
+   width: 150px;
+   aspect-ratio: 4 / 5;
+   overflow: hidden;
+   border: 1px solid var(--line);
+   background: #e9dfd0;
+}
+
+.profile-photo img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center 35%;
+}
+
+.about-copy h2,
+.contacts-content h2,
+.experience-content h2,
+.education-content h2,
+.courses-content h2 {
+   max-width: 760px;
+   font-family: Georgia, "Yu Mincho", "Hiragino Mincho ProN", serif;
+   font-size: clamp(30px, 3.8vw, 45px);
+   font-weight: 500;
+   letter-spacing: -0.045em;
+   line-height: 1.18;
+}
+
+.about-copy p {
+   max-width: 65ch;
+   margin-top: 17px;
+   color: var(--muted);
+   font-size: 16px;
+}
+
+.competency-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 12px;
+   margin-top: 30px;
+}
+
+.competency-card,
+.result-card,
+.course-card {
+   padding: 19px;
+   border: 1px solid var(--line);
+   background: rgba(251, 248, 241, 0.62);
+}
+
+.competency-card {
+   min-height: 170px;
+}
+
+.card-index {
+   color: var(--vermilion);
+   font-family: Georgia, serif;
+   font-size: 15px;
+   font-style: italic;
+}
+
+.competency-card h3,
+.result-card h3,
+.education-card h3,
+.experience-card h3,
+.course-card h3 {
+   margin-top: 10px;
+   color: var(--ink);
+   font-size: 16px;
+   font-weight: 700;
+   letter-spacing: -0.02em;
+   line-height: 1.4;
+}
+
+.competency-card p,
+.result-card > p:last-child,
+.education-card p,
+.experience-summary,
+.experience-list,
+.course-card p {
+   color: var(--muted);
+   font-size: 13px;
+   line-height: 1.65;
+}
+
+.competency-card p {
+   margin-top: 7px;
+}
+
+.experience-content h2,
+.education-content h2,
+.courses-content h2 {
+   margin-bottom: 24px;
+}
+
+.experience-card {
+   padding: 24px;
+   border-top: 2px solid var(--vermilion);
+   background: rgba(251, 248, 241, 0.72);
+}
+
+.experience-heading {
+   display: flex;
+   align-items: flex-start;
+   justify-content: space-between;
+   gap: 24px;
+}
+
+.experience-company {
+   color: var(--vermilion);
+   font-size: 12px;
+   font-weight: 750;
+   letter-spacing: 0.12em;
+   text-transform: uppercase;
+}
+
+.experience-heading h3 {
+   margin-top: 6px;
+   font-size: 20px;
+}
+
+.experience-summary {
+   margin-top: 17px;
+   color: #4f5049;
+   font-size: 14px;
+}
+
+.experience-list {
+   display: grid;
+   gap: 8px;
+   margin-top: 15px;
+   padding-left: 20px;
+   list-style: disc;
+}
+
+.experience-list li {
+   padding-left: 3px;
+   list-style: disc;
+}
+
+.results-grid {
+   display: grid;
+   grid-template-columns: repeat(3, minmax(0, 1fr));
+   gap: 12px;
+   margin-top: 12px;
+}
+
+.result-card {
+   min-height: 175px;
+}
+
+.result-number {
+   color: var(--vermilion);
+   font-family: Georgia, serif;
+   font-size: 26px;
+   font-weight: 600;
+   letter-spacing: -0.04em;
+}
+
+.result-card h3 {
+   margin-top: 6px;
+   font-size: 14px;
+}
+
+.result-card > p:last-child {
+   margin-top: 8px;
+   font-size: 12px;
+}
+
+.education-card {
+   display: grid;
+   grid-template-columns: minmax(135px, 0.32fr) minmax(0, 1fr);
+   gap: 22px;
+   padding: 18px 0;
+   border-top: 1px solid var(--line);
+}
+
+.education-level {
+   color: var(--vermilion) !important;
+   font-size: 12px !important;
+   font-weight: 700;
+}
+
+.education-card h3 {
+   margin-top: 0;
+}
+
+.education-card p:not(.education-level) {
+   margin-top: 5px;
+}
+
+.tool-list {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 7px;
+   margin-top: 20px;
+}
+
+.tool-list span {
+   padding: 4px 9px;
+   border: 1px solid var(--line);
+   color: #5e574e;
+   font-size: 11px;
+}
+
+.course-list {
+   display: grid;
+   gap: 10px;
+}
+
+.course-card {
+   padding: 16px 19px;
+}
+
+.course-card h3 {
+   margin-top: 0;
+}
+
+.course-card p {
+   margin-top: 4px;
+}
+
+.contacts-content h2 {
+   margin-bottom: 24px;
+}
+
+.contact-grid {
+   display: grid;
+   grid-template-columns: repeat(2, minmax(0, 1fr));
+   gap: 10px;
+}
+
+.contact-card {
+   display: flex;
+   min-height: 96px;
+   flex-direction: column;
+   justify-content: space-between;
+   padding: 15px 17px;
+   border: 1px solid var(--line);
+   background: rgba(251, 248, 241, 0.7);
+   transition:
+      background 160ms ease,
+      border-color 160ms ease,
+      transform 160ms ease;
+}
+
+.contact-card:hover {
+   transform: translateY(-2px);
+   border-color: var(--vermilion);
+   background: var(--paper-light);
+}
+
+.contact-type {
+   color: var(--muted);
+   font-size: 10px;
+}
+
+.contact-value {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 16px;
+   color: var(--ink);
+   font-size: 14px;
+   font-weight: 650;
+}
+
+.contact-value span {
+   color: var(--vermilion);
+}
+
+.site-footer {
+   display: flex;
+   min-height: 72px;
+   align-items: center;
+   justify-content: space-between;
+   gap: 20px;
+   color: var(--muted);
+   font-size: 12px;
+}
+
+@media (max-width: 760px) {
+   .page-shell {
+      width: min(var(--content-width), calc(100% - 40px));
    }
 
-   40% {
-      transform: rotate(-130deg) translate(0%, 0%);
+   .site-header {
+      min-height: 72px;
    }
 
-   100% {
-      transform: rotate(-130deg) translate(0%, 200%);
+   .site-nav {
+      gap: 16px;
+   }
+
+   .site-nav a {
+      font-size: 12px;
+   }
+
+   .hero-scene {
+      min-height: 640px;
+      align-items: flex-start;
+      padding-top: 60px;
+   }
+
+   .hero-copy {
+      width: min(88%, 550px);
+      padding: 24px 23px;
+      background: rgba(251, 248, 241, 0.94);
+   }
+
+   .torii-art {
+      top: auto;
+      bottom: 4px;
+      left: 51%;
+      width: min(96%, 620px);
+      transform: translateX(-50%);
+      opacity: 0.96;
+   }
+
+   .sakura-art {
+      top: -22px;
+      right: -55px;
+      width: 210px;
+      opacity: 0.9;
+   }
+
+   .section {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      padding-block: 50px;
+   }
+
+   .section-label {
+      padding-top: 0;
+   }
+
+   .competency-grid {
+      margin-top: 24px;
+   }
+
+   .results-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
    }
 }
 
-/* анимация двойного прыжка */
-.mario.duble_jump {
-   animation: duble_jump 5s linear infinite;
+@media (max-width: 480px) {
+   .page-shell {
+      width: calc(100% - 32px);
+   }
+
+   .site-header {
+      min-height: 66px;
+   }
+
+   .site-nav {
+      gap: 11px;
+   }
+
+   .site-nav a {
+      font-size: 11px;
+   }
+
+   .hero-scene {
+      min-height: 690px;
+      padding-top: 42px;
+   }
+
+   .hero-copy {
+      width: 100%;
+      padding: 20px 17px;
+   }
+
+   .hero h1 {
+      font-size: clamp(50px, 14vw, 68px);
+   }
+
+   .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+   }
+
+   .button {
+      width: 100%;
+   }
+
+   .torii-art {
+      bottom: 5px;
+      width: 118%;
+      max-width: 580px;
+   }
+
+   .sakura-art {
+      top: 118px;
+      right: -72px;
+      width: 165px;
+      opacity: 0.78;
+   }
+
+   .profile-intro {
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 16px;
+   }
+
+   .profile-photo {
+      width: 92px;
+   }
+
+   .about-copy h2,
+   .contacts-content h2,
+   .experience-content h2,
+   .education-content h2,
+   .courses-content h2 {
+      font-size: 30px;
+   }
+
+   .competency-grid,
+   .results-grid,
+   .contact-grid {
+      grid-template-columns: 1fr;
+   }
+
+   .competency-card,
+   .result-card {
+      min-height: auto;
+   }
+
+   .education-card {
+      grid-template-columns: 1fr;
+      gap: 5px;
+   }
+
+   .site-footer {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      padding-block: 17px;
+   }
 }
 
-@keyframes duble_jump {
-   0% {
-      transform: translate(0vw, 0vw);
+@media (prefers-reduced-motion: reduce) {
+   html {
+      scroll-behavior: auto;
    }
 
-   8% {
-      transform: translate(0vw, -1.5vw);
+   *,
+   *::before,
+   *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
    }
 
-   16% {
-      transform: translate(0vw, 0vw);
+   .falling-petal {
+      display: none;
    }
-
-   24% {
-      transform: translate(0vw, -1.5vw);
-   }
-
-   32% {
-      transform: translate(0vw, 0vw);
-   }
-
-   100% {}
 }
