@@ -240,7 +240,7 @@
                      <div class="game-over-card">
                         <p class="game-over-kanji" id="game-over-title">ゲームオーバー</p>
                         <p class="game-over-score" id="game-over-score"></p>
-                        <button class="game-restart" id="game-restart" type="button">Повторить раунд · 再挑戦</button>
+                        <button class="game-restart" id="game-restart" type="button">Начать заново · 再スタート</button>
                         <button class="game-restart game-next" id="game-next" type="button" hidden>Следующий противник · 次の敵</button>
                      </div>
                   </div>
@@ -325,13 +325,15 @@
     }
   }
   function restart() {
+    round = 1;
     started = true;
     ended = false;
     victorious = false;
     score = 0;
+    totalScore = 0;
     shotsThrown = 0;
     pairPending = false;
-    ninja = ninjaFrames[(round - 1) % ninjaFrames.length];
+    ninja = ninjaFrames[0];
     slashUntil = 0;
     projectiles = [];
     nextSpawn = performance.now() + 700;
@@ -385,11 +387,20 @@
       : win
         ? 'Ниндзя ' + ((round - 1) % ninjaFrames.length + 1) + ' повержен · раунд пройден · рекорд: ' + best
         : 'Раунд ' + round + ' завершён · счёт сброшен · рекорд: ' + best;
-    restartButton.hidden = win;
+    restartButton.hidden = win && !finalVictory;
     nextButton.hidden = !win || finalVictory;
     overNode.hidden = true;
     if (win) {
-      setTimeout(() => { if (ended && victorious) overNode.hidden = false; }, 900);
+      setTimeout(() => {
+        if (ended && victorious) {
+          if (finalVictory) {
+            round = 1;
+            ninja = ninjaFrames[0];
+            updateScoreboard();
+          }
+          overNode.hidden = false;
+        }
+      }, 900);
     } else {
       overNode.hidden = false;
     }
