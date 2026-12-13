@@ -453,3 +453,20 @@ img { display: block; max-width: 100%; }
 @media (max-width:480px) {
  .edge-sakura-left { left:-95px }.edge-sakura-right { right:-95px }
 }
+
+/* Readability refinements requested after the live review */
+.site-header::before { display:none; }
+.hero-scene { z-index:8; }
+.courses.section {
+   --ink:#24343b;
+   --muted:#50595b;
+   --line:rgba(43,48,48,.20);
+   color:#24343b;
+}
+.courses.section .section-label { color:#76524f; }
+.courses .course-card {
+   border-color:rgba(70,50,45,.20);
+   background:rgba(255,250,242,.88);
+}
+.courses .course-card h3 { color:#24343b; }
+.courses .course-card p { color:#50595b; }
