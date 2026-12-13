@@ -255,7 +255,7 @@
       </footer>
    </div><script>
 (async () => {
-  const characterAssets = await fetch('assets/round-characters.json?v=3').then(response => {
+  const characterAssets = await fetch('assets/round-characters.json?v=4').then(response => {
     if (!response.ok) throw new Error('Не удалось загрузить персонажей');
     return response.json();
   });
@@ -534,7 +534,7 @@
         }
         continue;
       }
-      const roundSpeed = 1 + Math.min(round - 1, 12) * 0.05;
+      const roundSpeed = 1 + (round - 1) * 0.1;
       const speed = (375 + Math.min(score * 8, 320)) * roundSpeed;
       p.x -= speed * dt;
       const r = 22;
