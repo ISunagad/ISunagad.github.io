@@ -10,7 +10,7 @@
    <meta property="og:type" content="website">
    <title>Ilgiz Sunagatov — системный аналитик</title>
    <link rel="stylesheet" href="css/resetStyle.css">
-   <link rel="stylesheet" href="css/style.css?v=17">
+   <link rel="stylesheet" href="css/style.css?v=18">
 </head>
 <body>
    <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -213,5 +213,15 @@
          <span>Системный аналитик</span>
       </footer>
    </div>
+   <script>
+      (() => {
+         const hero = document.querySelector("#top");
+         if (!hero || !("IntersectionObserver" in window)) return;
+         const observer = new IntersectionObserver(([entry]) => {
+            document.body.classList.toggle("hero-visible", entry.isIntersecting);
+         }, { threshold: 0.05 });
+         observer.observe(hero);
+      })();
+   </script>
 </body>
 </html>

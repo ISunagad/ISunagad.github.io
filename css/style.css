@@ -456,7 +456,8 @@ img { display: block; max-width: 100%; }
 
 /* Readability refinements requested after the live review */
 .site-header::before { display:none; }
-.hero-scene { z-index:8; }
+.hero-scene { z-index:auto; }
+.hero-visible .edge-sakura { display:none !important; }
 .courses.section {
    --ink:#24343b;
    --muted:#50595b;
