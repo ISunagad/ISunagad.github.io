@@ -230,12 +230,12 @@
                   <div class="game-scoreboard">
                      <span id="game-score" aria-live="polite">Отбито сюрикенов: 0</span>
                      <span id="game-best">Рекорд: 0</span>
-                     <span id="game-progress">Сближение: 0/5</span>
+                     
                   </div>
                   <span class="game-hud-hint">Управление: мышь / пробел</span>
                </div>
                <div class="game-stage">
-                  <canvas id="samurai-game" width="1280" height="720" aria-label="Полноэкранная игра: отбивайте сюрикены мышью или пробелом, чтобы победить ниндзя на отметке 50."></canvas>
+                  <canvas id="samurai-game" width="1280" height="720" aria-label="Полноэкранная игра: отбивайте десять сюрикенов мышью или пробелом, чтобы победить ниндзя."></canvas>
                   <div class="game-over" id="game-over" hidden role="status" aria-live="assertive">
                      <div class="game-over-card">
                         <p class="game-over-kanji" id="game-over-title">ゲームオーバー</p>
@@ -264,7 +264,7 @@
   const ctx = canvas.getContext('2d');
   const scoreNode = document.getElementById('game-score');
   const bestNode = document.getElementById('game-best');
-  const progressNode = document.getElementById('game-progress');
+  
   const overNode = document.getElementById('game-over');
   const overTitleNode = document.getElementById('game-over-title');
   const overScoreNode = document.getElementById('game-over-score');
@@ -281,6 +281,21 @@
   scene.src = SCENE_SRC;
   ninja.src = NINJA_SRC;
   dragon.src = DRAGON_SRC;
+  const dragonLayer = document.createElement('canvas');
+  dragonLayer.width = 512;
+  dragonLayer.height = 512;
+  dragon.onload = () => {
+    const dctx = dragonLayer.getContext('2d');
+    dctx.clearRect(0, 0, 512, 512);
+    dctx.drawImage(dragon, 0, 0, 512, 512);
+    dctx.globalCompositeOperation = 'destination-in';
+    const feather = dctx.createRadialGradient(256, 256, 105, 256, 256, 300);
+    feather.addColorStop(0, 'rgba(255,255,255,1)');
+    feather.addColorStop(.68, 'rgba(255,255,255,.92)');
+    feather.addColorStop(1, 'rgba(255,255,255,0)');
+    dctx.fillStyle = feather;
+    dctx.fillRect(0, 0, 512, 512);
+  };
 
   let visible = false;
   let started = false;
@@ -301,13 +316,7 @@
     const height = 300;
     return { width: height * 310 / 475, height: height };
   }
-  function playerX() {
-    const size = playerSize();
-    const ninjaX = WIDTH - 230;
-    const finalX = ninjaX - size.width * .96;
-    const steps = Math.min(5, Math.floor(score / 10));
-    return 64 + (finalX - 64) * steps / 5;
-  }
+  function playerX() { return 64; }
   function ninjaX() { return WIDTH - 230; }
   function updateScoreboard() {
     scoreNode.textContent = 'Отбито сюрикенов: ' + score;
@@ -316,7 +325,7 @@
       bestNode.textContent = 'Рекорд: ' + best;
       try { localStorage.setItem('sunagatov-samurai-best', String(best)); } catch (_) {}
     }
-    progressNode.textContent = 'Сближение: ' + Math.min(5, Math.floor(score / 10)) + '/5';
+
   }
   function restart() {
     started = true;
@@ -344,16 +353,22 @@
     ended = true;
     victorious = win;
     victoryAt = performance.now();
-    overTitleNode.textContent = win ? '勝利 · 勝利' : 'ゲームオーバー';
+    overNode.classList.toggle('game-won', win);
+    overTitleNode.textContent = win ? 'SAMURAI WIN · 侍の勝利' : 'ゲームオーバー';
     overScoreNode.textContent = win
       ? 'Самурай победил ниндзя! Отражено: ' + score + ' · Рекорд: ' + best
       : 'Раунд завершён. Отражено: ' + score + ' · Рекорд: ' + best;
-    overNode.hidden = false;
+    overNode.hidden = true;
+    if (win) {
+      setTimeout(() => { if (ended && victorious) overNode.hidden = false; }, 900);
+    } else {
+      overNode.hidden = false;
+    }
   }
   function registerParry() {
     score++;
     updateScoreboard();
-    if (score >= 50) finish(true);
+    if (score >= 10) finish(true);
   }
   function addProjectile() {
     const ground = HEIGHT * .86;
@@ -384,8 +399,8 @@
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     if (dragon.complete && dragon.naturalWidth) {
       ctx.save();
-      ctx.globalAlpha = .9;
-      ctx.drawImage(dragon, WIDTH * .365, 4, WIDTH * .27, HEIGHT * .34);
+      ctx.globalAlpha = .72;
+      ctx.drawImage(dragonLayer, WIDTH * .36, -22, WIDTH * .29, HEIGHT * .39);
       ctx.restore();
     }
     const groundY = HEIGHT * .86;
@@ -398,7 +413,11 @@
     const ground = HEIGHT * .86;
     const size = playerSize();
     let x = playerX();
-    if (victorious) x += Math.min(55, Math.max(0, (now - victoryAt) * .16));
+    if (victorious) {
+      const lunge = Math.min(1, Math.max(0, (now - victoryAt) / 620));
+      const ease = 1 - Math.pow(1 - lunge, 3);
+      x += (ninjaX() - size.width * 1.15 - x) * ease;
+    }
     ctx.save();
     ctx.globalAlpha = .24;
     ctx.fillStyle = '#102330';
@@ -407,8 +426,10 @@
     ctx.fill();
     ctx.restore();
     if (samurai.complete && samurai.naturalWidth) ctx.drawImage(samurai, x, ground - size.height, size.width, size.height);
-    if (now < slashUntil && !victorious) {
-      const progress = 1 - (slashUntil - now) / 260;
+    const attackElapsed = now - victoryAt;
+    const attackActive = victorious ? attackElapsed < 920 : now < slashUntil;
+    if (attackActive) {
+      const progress = victorious ? Math.min(1, attackElapsed / 620) : 1 - (slashUntil - now) / 260;
       ctx.save();
       ctx.globalAlpha = Math.sin(progress * Math.PI) * .95;
       ctx.lineWidth = 10;
