@@ -10,7 +10,7 @@
    <meta property="og:type" content="website">
    <title>Ilgiz Sunagatov — системный аналитик</title>
    <link rel="stylesheet" href="css/resetStyle.css">
-   <link rel="stylesheet" href="css/style.css?v=23">
+   <link rel="stylesheet" href="css/style.css?v=24">
 </head>
 <body>
    <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -222,7 +222,7 @@
                <div class="game-heading">
                   <div>
                      <h2 id="game-title">Путь самурая</h2>
-                     <p class="game-intro">Отбей сюрикен мечом. Каждые десять отражений самурай становится ближе к ниндзя. Дойди до 50 и победи.</p>
+                     <p class="game-intro">Отбей десять сюрикенов. На последнем самурай рванёт вперёд и повалит ниндзя.</p>
                   </div>
                   <p class="game-controls">Клик или пробел — удар</p>
                </div>
@@ -235,7 +235,7 @@
                   <span class="game-hud-hint">Управление: мышь / пробел</span>
                </div>
                <div class="game-stage">
-                  <canvas id="samurai-game" width="1280" height="720" aria-label="Полноэкранная игра: отбивайте десять сюрикенов мышью или пробелом, чтобы победить ниндзя."></canvas>
+                  <canvas id="samurai-game" width="1280" height="720" aria-label="Игра на весь экран: отбейте десять сюрикенов; завершающим ударом самурай повалит ниндзя."></canvas>
                   <div class="game-over" id="game-over" hidden role="status" aria-live="assertive">
                      <div class="game-over-card">
                         <p class="game-over-kanji" id="game-over-title">ゲームオーバー</p>
@@ -291,7 +291,8 @@
     dctx.globalCompositeOperation = 'destination-in';
     const feather = dctx.createRadialGradient(256, 256, 105, 256, 256, 300);
     feather.addColorStop(0, 'rgba(255,255,255,1)');
-    feather.addColorStop(.68, 'rgba(255,255,255,.92)');
+    feather.addColorStop(.48, 'rgba(255,255,255,.72)');
+    feather.addColorStop(.82, 'rgba(255,255,255,.24)');
     feather.addColorStop(1, 'rgba(255,255,255,0)');
     dctx.fillStyle = feather;
     dctx.fillRect(0, 0, 512, 512);
@@ -399,7 +400,7 @@
     ctx.fillRect(0, 0, WIDTH, HEIGHT);
     if (dragon.complete && dragon.naturalWidth) {
       ctx.save();
-      ctx.globalAlpha = .72;
+      ctx.globalAlpha = .58;
       ctx.drawImage(dragonLayer, WIDTH * .36, -22, WIDTH * .29, HEIGHT * .39);
       ctx.restore();
     }
@@ -465,18 +466,6 @@
     }
     if (ninja.complete && ninja.naturalWidth) ctx.drawImage(ninja, -width / 2, -height / 2, width, height);
     ctx.restore();
-    if (victorious) {
-      ctx.save();
-      ctx.strokeStyle = 'rgba(184,50,39,.85)';
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.moveTo(centerX - 48, centerY - 10);
-      ctx.lineTo(centerX + 48, centerY + 10);
-      ctx.moveTo(centerX + 40, centerY - 35);
-      ctx.lineTo(centerX - 34, centerY + 35);
-      ctx.stroke();
-      ctx.restore();
-    }
   }
   function drawProjectile(p, now) {
     const size = 58;
