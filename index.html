@@ -389,6 +389,10 @@
         : 'Раунд ' + round + ' завершён · счёт сброшен · рекорд: ' + best;
     restartButton.hidden = win && !finalVictory;
     nextButton.hidden = !win || finalVictory;
+    if (!win) {
+      restartButton.hidden = false;
+      nextButton.hidden = true;
+    }
     overNode.hidden = true;
     if (win) {
       setTimeout(() => {
