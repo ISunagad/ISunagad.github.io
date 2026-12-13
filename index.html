@@ -534,7 +534,8 @@
         }
         continue;
       }
-      const speed = 375 + Math.min(score * 8, 320);
+      const roundSpeed = 1 + Math.min(round - 1, 12) * 0.05;
+      const speed = (375 + Math.min(score * 8, 320)) * roundSpeed;
       p.x -= speed * dt;
       const r = 22;
       const collision = p.x - r < hit.x + hit.w && p.x + r > hit.x &&
