@@ -689,3 +689,18 @@ img { display: block; max-width: 100%; }
 @media (max-width: 480px) {
   .game-section { min-height: 0; }
 }
+
+@media (max-width: 760px) {
+  html, body {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  .hero-copy { letter-spacing: 0; word-spacing: 0; }
+  .hero-copy :is(.role, .lead, .availability, .button) {
+    letter-spacing: normal;
+    word-spacing: normal;
+    overflow-wrap: normal;
+  }
+  .hero-copy .eyebrow { letter-spacing: .1em; }
+  .hero-copy h1 { letter-spacing: -.05em; }
+}
