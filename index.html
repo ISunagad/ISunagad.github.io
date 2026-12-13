@@ -220,7 +220,7 @@
             <div class="section-label"><span>07</span> ИГРА</div>
             <div class="game-shell">
                <h2 id="game-title">Путь самурая</h2>
-               <p class="game-intro">Отбей сюрикен мечом. Нажми мышью или пробел, когда он приблизится.</p>
+               <p class="game-intro">Нажми мышью или пробел, чтобы начать. Затем отбивай сюрикены.</p>
                <div class="game-hud"><span id="game-score" aria-live="polite">Отбито сюрикенов: 0</span><span class="game-controls">Клик или пробел — удар</span></div>
                <div class="game-stage">
                   <canvas id="samurai-game" width="960" height="420" aria-label="Игра: самурай отбивает сюрикены. Нажмите мышью или пробел, чтобы ударить."></canvas>
@@ -262,6 +262,7 @@
   scene.src = SCENE_SRC;
   let visible = false;
   let ended = false;
+  let started = false;
   let score = 0;
   let slashUntil = 0;
   let slashY = HEIGHT * .58;
@@ -270,6 +271,7 @@
   let projectiles = [];
 
   function restart() {
+    started = true;
     ended = false;
     score = 0;
     slashUntil = 0;
@@ -280,6 +282,7 @@
   }
   function strike() {
     if (ended || !visible) return;
+    if (!started) { started = true; nextSpawn = performance.now() + 750; }
     slashUntil = performance.now() + 260;
     const incoming = projectiles.find(p => !p.reflected && p.x < 390 && p.x > 115);
     slashY = incoming ? incoming.y : HEIGHT * .58;
@@ -422,7 +425,7 @@
   function frame(now) {
     const dt = lastFrame ? Math.min((now - lastFrame) / 1000, .04) : 0;
     lastFrame = now;
-    if (visible && !ended) update(now, dt);
+    if (visible && started && !ended) update(now, dt);
     render(now);
     requestAnimationFrame(frame);
   }
@@ -436,7 +439,7 @@
   });
   const observer = new IntersectionObserver(entries => {
     visible = entries[0].isIntersecting;
-    if (visible && !ended && !nextSpawn) nextSpawn = performance.now() + 900;
+
   }, { threshold: .22 });
   observer.observe(canvas);
   requestAnimationFrame(frame);
