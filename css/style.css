@@ -505,3 +505,9 @@ img { display: block; max-width: 100%; }
 @media (max-width:760px) {
    .contacts-content { padding:18px;background:rgba(255,250,242,.82); }
 }
+
+.tool-stack { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+.stack-group { padding: 14px 16px; border: 1px solid var(--line); background: rgba(255,250,245,.58); }
+.stack-group h3 { margin: 0 0 7px; color: var(--ink); font-size: 13px; }
+.stack-group p { margin: 0; color: #5e574e; font-size: 12px; line-height: 1.65; }
+@media (max-width: 640px) { .tool-stack { grid-template-columns: 1fr; } }
