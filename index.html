@@ -255,7 +255,7 @@
       </footer>
    </div><script>
 (async () => {
-  const characterAssets = await fetch('assets/round-characters.json?v=4').then(response => {
+  const characterAssets = await fetch('assets/round-characters.json?v=5').then(response => {
     if (!response.ok) throw new Error('Не удалось загрузить персонажей');
     return response.json();
   });
@@ -297,6 +297,7 @@
   let totalScore = 0;
   let round = 1;
   let shotsThrown = 0;
+  let pairPending = false;
   let best = 0;
   let slashUntil = 0;
   let slashY = HEIGHT * .58;
@@ -329,6 +330,7 @@
     victorious = false;
     score = 0;
     shotsThrown = 0;
+    pairPending = false;
     ninja = ninjaFrames[(round - 1) % ninjaFrames.length];
     slashUntil = 0;
     projectiles = [];
@@ -345,6 +347,7 @@
     victorious = false;
     score = 0;
     shotsThrown = 0;
+    pairPending = false;
     ninja = ninjaFrames[(round - 1) % ninjaFrames.length];
     slashUntil = 0;
     projectiles = [];
@@ -366,16 +369,24 @@
     slashY = incoming ? incoming.y : HEIGHT * .58;
   }
   function finish(win) {
+    if (!win) {
+      score = 0;
+      totalScore = 0;
+      updateScoreboard();
+    }
     ended = true;
     victorious = win;
     victoryAt = performance.now();
     overNode.classList.toggle('game-won', win);
-    overTitleNode.textContent = win ? 'SAMURAI WIN · 侍の勝利' : 'ゲームオーバー';
-    overScoreNode.textContent = win
-      ? 'Ниндзя ' + ((round - 1) % ninjaFrames.length + 1) + ' повержен · раунд пройден · рекорд: ' + best
-      : 'Раунд ' + round + ' завершён · отражено: ' + score + ' из 10 · рекорд: ' + best;
+    const finalVictory = win && round >= ninjaFrames.length;
+    overTitleNode.textContent = win ? (finalVictory ? 'ZORO WIN · ゾロの勝利' : 'SAMURAI WIN · 侍の勝利') : 'ゲームオーバー';
+    overScoreNode.textContent = finalVictory
+      ? 'Все 10 ниндзя повержены · рекорд: ' + best
+      : win
+        ? 'Ниндзя ' + ((round - 1) % ninjaFrames.length + 1) + ' повержен · раунд пройден · рекорд: ' + best
+        : 'Раунд ' + round + ' завершён · счёт сброшен · рекорд: ' + best;
     restartButton.hidden = win;
-    nextButton.hidden = !win;
+    nextButton.hidden = !win || finalVictory;
     overNode.hidden = true;
     if (win) {
       setTimeout(() => { if (ended && victorious) overNode.hidden = false; }, 900);
@@ -455,15 +466,15 @@
       ctx.globalAlpha = Math.sin(progress * Math.PI) * .95;
       ctx.lineWidth = 10;
       ctx.lineCap = 'round';
-      ctx.strokeStyle = '#f6d5bd';
-      ctx.shadowColor = '#b83227';
+      ctx.strokeStyle = '#78f28b';
+      ctx.shadowColor = '#28c840';
       ctx.shadowBlur = 22;
       ctx.beginPath();
       ctx.moveTo(x + size.width * .76, slashY + 58);
       ctx.quadraticCurveTo(x + size.width * 1.65, slashY - 22, x + size.width * 1.18, slashY - 70);
       ctx.stroke();
       ctx.lineWidth = 3;
-      ctx.strokeStyle = '#b83227';
+      ctx.strokeStyle = '#21ad3b';
       ctx.beginPath();
       ctx.moveTo(x + size.width * .76, slashY + 58);
       ctx.quadraticCurveTo(x + size.width * 1.65, slashY - 22, x + size.width * 1.18, slashY - 70);
@@ -512,7 +523,15 @@
   function update(now, dt) {
     if (now >= nextSpawn && shotsThrown < 10) {
       addProjectile();
-      nextSpawn = shotsThrown < 10 ? now + Math.max(640, 1380 - score * 15) : Infinity;
+      const ninjaNumber = ((round - 1) % ninjaFrames.length) + 1;
+      const pairedNinja = ninjaNumber >= 8 && ninjaNumber <= 10;
+      if (pairedNinja && !pairPending && shotsThrown < 10) {
+        pairPending = true;
+        nextSpawn = now + 100;
+      } else {
+        pairPending = false;
+        nextSpawn = shotsThrown < 10 ? now + Math.max(640, 1380 - score * 15) : Infinity;
+      }
     }
     const ground = HEIGHT * .86;
     const size = playerSize();
