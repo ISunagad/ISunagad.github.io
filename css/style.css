@@ -540,3 +540,38 @@ img { display: block; max-width: 100%; }
 .game-restart:hover { background:var(--vermilion-dark); }
 .game-restart:focus-visible { outline:2px solid var(--night); outline-offset:3px; }
 @media (max-width:640px) { .game-shell { width:calc(100% - 28px); padding:17px; } .game-controls { text-align:right; } .game-hud { font-size:10px; } }
+
+.game-section { display:block; min-height:100svh; padding:clamp(16px,2.4vw,36px); background:linear-gradient(180deg,rgba(243,236,231,.72),rgba(16,35,48,.14)); }
+.game-section .section-label { position:absolute; z-index:2; top:22px; left:clamp(18px,3vw,44px); }
+.game-shell { display:flex; flex-direction:column; justify-content:center; gap:12px; width:100%; min-height:calc(100svh - 48px); margin:0; padding:clamp(20px,3vw,38px); border:1px solid rgba(43,48,48,.22); background:rgba(251,246,239,.94); box-shadow:0 18px 55px rgba(16,35,48,.12); }
+.game-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:22px; }
+.game-shell h2 { margin:0; color:var(--ink); font-size:clamp(25px,3vw,40px); }
+.game-intro { margin:4px 0 0; color:var(--muted); font-size:clamp(12px,1.1vw,15px); }
+.game-controls { margin:0 0 3px; color:var(--vermilion-dark); font-size:13px; font-weight:700; white-space:nowrap; }
+.game-hud { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:12px 16px; color:var(--paper-light); background:var(--night); font-size:13px; }
+.game-scoreboard { display:flex; flex-wrap:wrap; gap:14px 28px; font-variant-numeric:tabular-nums; }
+#game-score { color:#fff; font-weight:800; }
+#game-best { color:#f3c3b9; font-weight:700; }
+#game-progress { color:#e4d7c9; }
+.game-hud-hint { color:rgba(251,246,239,.76); font-size:11px; }
+.game-stage { position:relative; flex:1; display:flex; min-height:300px; align-items:center; justify-content:center; overflow:hidden; border:1px solid rgba(16,35,48,.22); background:var(--night); }
+#samurai-game { display:block; width:100%; height:auto; max-height:calc(100svh - 330px); aspect-ratio:16 / 9; cursor:crosshair; touch-action:manipulation; }
+.game-over[hidden] { display:none; }
+.game-over { position:absolute; inset:0; display:grid; place-items:center; padding:18px; background:rgba(16,35,48,.68); }
+.game-over-card { min-width:min(390px,100%); padding:clamp(20px,3vw,34px); border:1px solid rgba(184,50,39,.45); background:var(--paper-light); text-align:center; box-shadow:0 12px 35px rgba(16,35,48,.22); }
+.game-over-kanji { margin:0; color:var(--vermilion-dark); font-size:clamp(28px,4vw,44px); font-weight:800; letter-spacing:.08em; }
+.game-over-score { margin:8px 0 18px; color:var(--muted); font-size:13px; }
+.game-restart { border:0; padding:12px 18px; color:#fff; background:var(--vermilion); font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.game-restart:hover { background:var(--vermilion-dark); }
+.game-restart:focus-visible { outline:2px solid var(--night); outline-offset:3px; }
+@media (max-width:760px) {
+  .game-section { padding:12px; min-height:100svh; }
+  .game-section .section-label { top:14px; left:16px; }
+  .game-shell { min-height:calc(100svh - 24px); padding:18px 14px; gap:10px; }
+  .game-heading { align-items:flex-start; flex-direction:column; gap:5px; }
+  .game-controls { white-space:normal; }
+  .game-hud { align-items:flex-start; flex-direction:column; gap:7px; padding:10px 12px; }
+  .game-scoreboard { gap:8px 14px; font-size:11px; }
+  .game-stage { min-height:260px; }
+  #samurai-game { max-height:none; aspect-ratio:4 / 3; }
+}
