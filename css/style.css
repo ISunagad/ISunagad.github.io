@@ -685,3 +685,7 @@ img { display: block; max-width: 100%; }
   .game-stage { flex: 0 0 auto; min-height: 0; }
   #samurai-game { height: auto; max-height: none; aspect-ratio: 16 / 9; }
 }
+
+@media (max-width: 480px) {
+  .game-section { min-height: 0; }
+}
