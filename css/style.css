@@ -471,3 +471,37 @@ img { display: block; max-width: 100%; }
 }
 .courses .course-card h3 { color:#24343b; }
 .courses .course-card p { color:#50595b; }
+
+/* Refined backgrounds and contrast */
+.edge-sakura { display:none !important; }
+.education.section {
+   background-color:#f5eee7;
+   background-image:linear-gradient(90deg,rgba(248,242,235,.76),rgba(248,242,235,.68)),url("../image/pond-background.jpg?v=19");
+   background-position:center,center 56%;
+   background-size:cover,cover;
+}
+.education-content { background:rgba(255,250,242,.82);backdrop-filter:blur(5px); }
+.courses.section {
+   --ink:#f8f2ed;
+   --muted:#d4d0ca;
+   --line:rgba(255,255,255,.19);
+   color:#f8f2ed;
+   background-color:#152a35;
+   background-image:linear-gradient(90deg,rgba(15,35,47,.88),rgba(15,35,47,.68)),url("../image/sakura-mountains.png?v=19");
+   background-position:center,center 64%;
+   background-size:cover,cover;
+}
+.courses.section .section-label { color:#d9c4bd; }
+.courses .course-card { border-color:rgba(255,255,255,.19);background:rgba(255,255,255,.055); }
+.courses .course-card h3 { color:#f8f2ed; }
+.courses .course-card p { color:#d4d0ca; }
+.contacts.section {
+   background-color:#f5eee7;
+   background-image:linear-gradient(90deg,rgba(248,242,235,.67),rgba(248,242,235,.74)),url("../image/samurai-background.jpg?v=19");
+   background-position:center,center 52%;
+   background-size:cover,cover;
+}
+.contacts-content { padding:24px;background:rgba(255,250,242,.70);backdrop-filter:blur(5px); }
+@media (max-width:760px) {
+   .contacts-content { padding:18px;background:rgba(255,250,242,.82); }
+}
