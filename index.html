@@ -10,7 +10,7 @@
    <meta property="og:type" content="website">
    <title>Ilgiz Sunagatov — системный аналитик</title>
    <link rel="stylesheet" href="css/resetStyle.css">
-   <link rel="stylesheet" href="css/style.css?v=30">
+   <link rel="stylesheet" href="css/style.css?v=31">
 </head>
 <body>
    <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -230,7 +230,7 @@
                   <div class="game-scoreboard">
                      <span id="game-score" aria-live="polite">Отбито сюрикенов: 0</span>
                      <span id="game-best">Рекорд: 0</span>
-                     <span id="game-round">Раунд 1 · ниндзя 1</span>
+                     <span id="game-round">Раунд 1</span>
                   </div>
                   <span class="game-hud-hint">Управление: мышь / пробел</span>
                </div>
@@ -317,7 +317,7 @@
   function ninjaX() { return WIDTH - 230; }
   function updateScoreboard() {
     scoreNode.textContent = 'Отбито сюрикенов: ' + score + '/10';
-    roundNode.textContent = 'Раунд ' + round + ' · ниндзя ' + ((round - 1) % ninjaFrames.length + 1);
+    roundNode.textContent = 'Раунд ' + round;
     if (totalScore > best) {
       best = totalScore;
       bestNode.textContent = 'Рекорд: ' + best;
@@ -338,6 +338,8 @@
     projectiles = [];
     nextSpawn = performance.now() + 700;
     overNode.hidden = true;
+    overTitleNode.hidden = false;
+    overScoreNode.hidden = false;
     restartButton.hidden = false;
     nextButton.hidden = true;
     updateScoreboard();
@@ -355,6 +357,8 @@
     projectiles = [];
     nextSpawn = performance.now() + 850;
     overNode.hidden = true;
+    overTitleNode.hidden = false;
+    overScoreNode.hidden = false;
     restartButton.hidden = false;
     nextButton.hidden = true;
     updateScoreboard();
@@ -380,6 +384,9 @@
     victorious = win;
     victoryAt = performance.now();
     overNode.classList.toggle('game-won', win);
+    overNode.classList.toggle('game-failed', !win);
+    overTitleNode.hidden = !win;
+    overScoreNode.hidden = !win;
     const finalVictory = win && round >= ninjaFrames.length;
     overTitleNode.textContent = win ? (finalVictory ? 'ZORO WIN · ゾロの勝利' : 'SAMURAI WIN · 侍の勝利') : 'ゲームオーバー';
     overScoreNode.textContent = finalVictory
