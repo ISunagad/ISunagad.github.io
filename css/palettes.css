@@ -49,3 +49,5 @@
 .experience .section-label span { color:var(--vermilion); }
 .game-over.game-failed .game-over-kanji { color:#a7332c; line-height:1.15; margin:0 0 12px; font-size:clamp(18px,4vw,36px); }
 .game-over.game-failed .game-over-card { padding:12px; }
+
+.courses .course-year { color:#efaaa0; }
