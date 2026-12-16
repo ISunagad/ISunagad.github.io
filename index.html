@@ -11,6 +11,7 @@
    <title>Ilgiz Sunagatov — системный аналитик</title>
    <link rel="stylesheet" href="css/resetStyle.css">
    <link rel="stylesheet" href="css/style.css?v=34">
+   <link rel="stylesheet" href="css/palettes.css?v=35">
 </head>
 <body>
    <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -385,10 +386,10 @@
     victoryAt = performance.now();
     overNode.classList.toggle('game-won', win);
     overNode.classList.toggle('game-failed', !win);
-    overTitleNode.hidden = !win;
+    overTitleNode.hidden = false;
     overScoreNode.hidden = !win;
     const finalVictory = win && round >= ninjaFrames.length;
-    overTitleNode.textContent = win ? (finalVictory ? 'ZORO WIN · ゾロの勝利' : 'SAMURAI WIN · 侍の勝利') : 'ゲームオーバー';
+    overTitleNode.textContent = win ? (finalVictory ? 'ZORO WIN · ゾロの勝利' : 'SAMURAI WIN · 侍の勝利') : 'NINJA WIN · 忍者の勝利';
     overScoreNode.textContent = finalVictory
       ? 'Все 10 ниндзя повержены · рекорд: ' + best
       : win
